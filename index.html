@@ -1,0 +1,736 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Melody &amp; Motion Academy — Discover Your Rhythm</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config = {
+  theme: {
+    extend: {
+      fontFamily: {
+        display: ['Syne','sans-serif'],
+        body: ['Outfit','sans-serif'],
+      },
+      colors: {
+        violet: { 950:'#1a0533', 900:'#2d0f5a', 800:'#3d1470', 700:'#5b21b6', 600:'#7c3aed', 400:'#a78bfa', 200:'#ddd6fe' },
+        coral:  { 500:'#ff4d6d', 400:'#ff6b85', 300:'#ffb3bf' },
+        cyan:   { 400:'#22d3ee', 300:'#67e8f9', 200:'#a5f3fc' },
+        cream:  '#faf9ff',
+      }
+    }
+  }
+}
+</script>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="cursor-dot" id="cdot" aria-hidden="true"></div>
+<div class="cursor-ring" id="cring" aria-hidden="true"></div>
+
+<header id="navbar" class="fixed top-0 left-0 right-0 z-50" role="banner">
+  <nav class="max-w-7xl mx-auto px-5 md:px-8 flex items-center justify-between h-16 md:h-18" aria-label="Main navigation">
+
+    <a href="#" class="flex items-center gap-2.5 group" aria-label="Melody & Motion Academy home">
+      <div class="w-9 h-9 rounded-xl flex items-center justify-center" style="background:linear-gradient(135deg,var(--coral),#ff8c42)" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+      </div>
+      <span class="font-display font-800 text-lg text-white tracking-tight leading-tight">
+        Melody<span style="color:var(--coral)">&amp;</span>Motion
+      </span>
+    </a>
+
+    <ul class="hidden md:flex items-center gap-7 list-none" role="list">
+      <li><a href="#programs" class="text-sm font-medium text-purple-200 hover:text-white transition-colors">Programs</a></li>
+      <li><a href="#coaches" class="text-sm font-medium text-purple-200 hover:text-white transition-colors">Coaches</a></li>
+      <li><a href="#schedule" class="text-sm font-medium text-purple-200 hover:text-white transition-colors">Schedule</a></li>
+      <li><a href="#contact" class="text-sm font-medium text-purple-200 hover:text-white transition-colors">Contact</a></li>
+    </ul>
+
+    <div class="flex items-center gap-3">
+      <a href="#contact" class="btn-primary text-sm hidden sm:inline-flex pulse-glow" aria-label="Book a free trial class">
+        <svg viewBox="0 0 20 20" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="4" width="14" height="14" rx="2"/><path d="M7 2v4M13 2v4M3 9h14"/></svg>
+        Book Free Trial
+      </a>
+      <button id="hamburger" class="md:hidden p-2 rounded-lg text-white" aria-label="Toggle menu" aria-expanded="false" aria-controls="mob-menu">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>
+        </svg>
+      </button>
+    </div>
+  </nav>
+  <div id="mob-menu" role="navigation" aria-label="Mobile navigation">
+    <a href="#programs">Programs</a>
+    <a href="#coaches">Coaches</a>
+    <a href="#schedule">Schedule</a>
+    <a href="#contact">Contact</a>
+    <a href="#contact" class="btn-primary mt-3 justify-center" style="border-radius:12px">Book Free Trial</a>
+  </div>
+</header>
+
+
+<section class="hero-section noise min-h-screen flex flex-col justify-center pt-16 relative" id="hero" aria-labelledby="hero-heading">
+  <div class="hero-grid-lines" aria-hidden="true"></div>
+  <div class="hero-slash" aria-hidden="true"></div>
+
+  <div class="absolute top-24 right-[42%] w-3 h-3 rounded-full float" style="background:var(--cyan);animation-delay:0.5s;opacity:0.8" aria-hidden="true"></div>
+  <div class="absolute bottom-32 left-[35%] w-2 h-2 rounded-full float" style="background:var(--coral);animation-delay:1.2s;opacity:0.7" aria-hidden="true"></div>
+  <div class="absolute top-40 left-[20%] w-4 h-4 rounded-full float" style="background:rgba(167,139,250,0.6);animation-delay:0.8s" aria-hidden="true"></div>
+
+  <div class="max-w-7xl mx-auto px-5 md:px-8 py-16 md:py-24 grid md:grid-cols-2 gap-12 lg:gap-20 items-center w-full relative z-10">
+
+    <div>
+      <div class="anim-1 mb-4 flex items-center gap-3">
+        <span class="section-label" style="color:var(--cyan)">Enroll Now · Summer 2025</span>
+        <span class="inline-block w-8 h-px" style="background:var(--cyan)"></span>
+      </div>
+
+      <h1 id="hero-heading" class="font-display font-800 leading-[1.05] mb-6 anim-2" style="font-size:clamp(2.6rem,5vw,4.2rem)">
+        <span class="text-white">Discover Your</span><br/>
+        <span class="grad-text">Rhythm,</span><br/>
+        <span class="text-white">Find Your </span><span class="grad-coral">Voice.</span>
+      </h1>
+
+      <p class="text-purple-200 text-lg md:text-xl font-light leading-relaxed mb-8 max-w-lg anim-3">
+        Expert coaching in <strong class="text-white font-medium">Dance, Piano, and Vocals</strong> — for all ages and skill levels. Where passion meets performance.
+      </p>
+
+      <div class="flex flex-wrap gap-3 mb-12 anim-4">
+        <a href="#programs" class="btn-primary text-base px-7 py-3.5">
+          <svg viewBox="0 0 20 20" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M10 2l2.4 4.9 5.4.8-3.9 3.8.9 5.4L10 14.4l-4.8 2.5.9-5.4L2.2 7.7l5.4-.8z"/></svg>
+          Explore Classes
+        </a>
+
+      </div>
+
+      <div class="flex gap-8 anim-5">
+        <div>
+          <p class="font-display text-3xl font-800 text-white">300<span style="color:var(--coral)">+</span></p>
+          <p class="text-purple-300 text-xs font-medium uppercase tracking-wider mt-0.5">Students</p>
+        </div>
+        <div class="w-px" style="background:rgba(167,139,250,0.25)"></div>
+        <div>
+          <p class="font-display text-3xl font-800 text-white">12<span style="color:var(--coral)">+</span></p>
+          <p class="text-purple-300 text-xs font-medium uppercase tracking-wider mt-0.5">Expert Coaches</p>
+        </div>
+        <div class="w-px" style="background:rgba(167,139,250,0.25)"></div>
+        <div>
+          <p class="font-display text-3xl font-800 text-white">8<span style="color:var(--coral)">+</span></p>
+          <p class="text-purple-300 text-xs font-medium uppercase tracking-wider mt-0.5">Years Running</p>
+        </div>
+      </div>
+    </div>
+
+<div class="relative anim-5" aria-label="Hero performance showcase">
+  <div class="relative rounded-3xl overflow-hidden shadow-2xl float" 
+       style="min-height:460px; border:1px solid rgba(167,139,250,0.25);">
+    
+    <img src="images/melody_motion_showcase.jpg" 
+         alt="Student performing on stage" 
+         class="absolute inset-0 w-full h-full object-cover">
+    
+    <div class="absolute bottom-0 left-0 right-0 h-32" 
+         style="background:linear-gradient(to top, rgba(26,5,51,0.8), transparent)" 
+         aria-hidden="true"></div>
+  </div>
+
+  <div class="absolute -top-4 -left-4 bg-white rounded-2xl shadow-xl px-4 py-3 flex items-center gap-2.5" style="border:1px solid #ede9fe">
+    <span style="font-size:1.3rem" aria-hidden="true">🎵</span>
+    <div>
+      <p class="font-semibold text-xs" style="color:#1e1030">Live Recitals</p>
+      <p class="text-purple-400 text-xs">Every Semester</p>
+    </div>
+  </div>
+
+  <div class="absolute -bottom-4 -right-4 bg-white rounded-2xl shadow-xl px-4 py-3 flex items-center gap-2.5" style="border:1px solid #ede9fe">
+    <div class="w-8 h-8 rounded-full flex items-center justify-center flex-shrink-0" style="background:linear-gradient(135deg,var(--coral),#ff8c42)" aria-hidden="true">
+      <svg viewBox="0 0 20 20" width="14" height="14" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round"><path d="M10 2l2 5.6H18l-4.9 3.6 1.9 5.6L10 13.2l-5 3.6 1.9-5.6L2 7.6h6z"/></svg>
+    </div>
+    <div>
+      <p class="font-semibold text-xs" style="color:#1e1030">Top Rated</p>
+      <div class="text-amber-400 text-xs" aria-label="5 star rating">★★★★★</div>
+    </div>
+  </div>
+</div>
+
+  </div>
+
+  <div class="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 text-purple-400" aria-hidden="true">
+    <span class="text-xs font-medium tracking-widest uppercase">Scroll</span>
+    <div class="w-px h-12 bg-gradient-to-b from-purple-400 to-transparent"></div>
+  </div>
+</section>
+
+
+<div class="py-5 overflow-hidden" style="background:var(--violet)" aria-hidden="true">
+  <div class="marquee-track">
+    <span class="text-white font-display font-700 text-sm tracking-widest uppercase opacity-80">Dance &nbsp; · &nbsp; Piano &nbsp; · &nbsp; Vocals &nbsp; · &nbsp; Performance &nbsp; · &nbsp; Confidence &nbsp; · &nbsp; Creativity &nbsp; · &nbsp; Joy &nbsp; · &nbsp;</span>
+    <span class="text-white font-display font-700 text-sm tracking-widest uppercase opacity-80">Dance &nbsp; · &nbsp; Piano &nbsp; · &nbsp; Vocals &nbsp; · &nbsp; Performance &nbsp; · &nbsp; Confidence &nbsp; · &nbsp; Creativity &nbsp; · &nbsp; Joy &nbsp; · &nbsp;</span>
+  </div>
+</div>
+
+
+<section id="programs" class="py-28 bg-white" aria-labelledby="programs-heading">
+  <div class="max-w-7xl mx-auto px-5 md:px-8">
+    <div class="text-center mb-16 reveal">
+      <p class="section-label mb-3">Master Your Craft</p>
+      <h2 id="programs-heading" class="font-display font-800 text-4xl md:text-5xl text-violet-950 mb-4">Our <span class="grad-coral">Curriculum</span></h2>
+      <p class="text-slate-500 text-lg max-w-xl mx-auto">From fundamental basics to professional performance level.</p>
+    </div>
+
+    <div class="grid md:grid-cols-3 gap-8">
+      <article class="prog-card reveal group">
+        <div class="prog-icon-ring" style="background:linear-gradient(135deg,#ffe4e8,#fecdd3)">
+          <svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="var(--coral)" stroke-width="2"><path d="M12 4a2 2 0 1 0 0 4 2 2 0 0 0 0-4zM7 11h10M12 8v7M9 20l3-5 3 5"/></svg>
+        </div>
+        <h3 class="font-display font-700 text-2xl mb-3">Dance Artistry</h3>
+        <p class="text-slate-500 text-sm mb-6">A holistic approach to movement, isolation, and stage presence. Move with purpose and passion across Hip-Hop, Ballet, and Contemporary styles.</p>
+        <div class="space-y-3 mb-8">
+          <details class="group border-b border-slate-100 pb-2 cursor-pointer">
+            <summary class="list-none text-sm font-bold text-violet-900 flex justify-between">Hip-Hop Foundations <span class="text-coral-500">+</span></summary>
+            <p class="text-xs text-slate-400 mt-2">Focuses on groove, rhythm, and body isolation for all ages. Master high-energy street dance choreography.</p>
+          </details>
+          <details class="group border-b border-slate-100 pb-2 cursor-pointer">
+            <summary class="list-none text-sm font-bold text-violet-900 flex justify-between">Contemporary Flow <span class="text-coral-500">+</span></summary>
+            <p class="text-xs text-slate-400 mt-2">Blends ballet technique with modern floor work and emotional storytelling through expressive movement.</p>
+          </details>
+        </div>
+        <a href="#contact" class="btn-violet w-full justify-center">View Full Syllabus</a>
+      </article>
+
+      <article class="prog-card reveal" style="transition-delay:0.1s">
+        <div class="prog-icon-ring" style="background:linear-gradient(135deg,#ede9fe,#ddd6fe)">
+          <svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="var(--violet)" stroke-width="2"><path d="M4 10h16v8H4zM4 14h16M7 10v4M11 10v4M15 10v4M19 10v4"/></svg>
+        </div>
+        <h3 class="font-display font-700 text-2xl mb-3">Piano & Theory</h3>
+        <p class="text-slate-500 text-sm mb-6">Building complete musicians through technique and composition. From classical sonatas to modern pop, our curriculum takes you further.</p>
+        <div class="space-y-3 mb-8">
+          <details class="group border-b border-slate-100 pb-2 cursor-pointer">
+            <summary class="list-none text-sm font-bold text-violet-900 flex justify-between">Classical Pathway <span class="text-violet-500">+</span></summary>
+            <p class="text-xs text-slate-400 mt-2">Instruction in Bach, Mozart, and technical proficiency. Master the keys with structured classical training.</p>
+          </details>
+          <details class="group border-b border-slate-100 pb-2 cursor-pointer">
+            <summary class="list-none text-sm font-bold text-violet-900 flex justify-between">Pop & Improvisation <span class="text-violet-500">+</span></summary>
+            <p class="text-xs text-slate-400 mt-2">Learn to play by ear, understand chords, and arrange contemporary songs for solo performance.</p>
+          </details>
+        </div>
+        <a href="#contact" class="btn-violet w-full justify-center">Explore Levels</a>
+      </article>
+
+      <article class="prog-card reveal" style="transition-delay:0.2s">
+        <div class="prog-icon-ring" style="background:linear-gradient(135deg,#cffafe,#a5f3fc)">
+          <svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="var(--cyan)" stroke-width="2"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3zM19 10v2a7 7 0 0 1-14 0v-2M12 19v3M8 22h8"/></svg>
+        </div>
+        <h3 class="font-display font-700 text-2xl mb-3">Vocal Mastery</h3>
+        <p class="text-slate-500 text-sm mb-6">Unlock your range with healthy technique and stage presence. Master pitch, power, and own the spotlight.</p>
+        <div class="space-y-3 mb-8">
+          <details class="group border-b border-slate-100 pb-2 cursor-pointer">
+            <summary class="list-none text-sm font-bold text-violet-900 flex justify-between">Bel Canto Foundation <span class="text-cyan-500">+</span></summary>
+            <p class="text-xs text-slate-400 mt-2">Italian "beautiful singing" focus on breath control, resonance, and master master class vocal technique.</p>
+          </details>
+          <details class="group border-b border-slate-100 pb-2 cursor-pointer">
+            <summary class="list-none text-sm font-bold text-violet-900 flex justify-between">Stage Presence <span class="text-cyan-500">+</span></summary>
+            <p class="text-xs text-slate-400 mt-2">Preparation for professional auditions, high-energy stage performance, and professional vocal recording.</p>
+          </details>
+        </div>
+        <a href="#contact" class="btn-violet w-full justify-center">Book Session</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+
+<section id="coaches" class="py-28" style="background:linear-gradient(180deg,#faf9ff 0%,#f0ebff 100%)" aria-labelledby="coaches-heading">
+  <div class="max-w-7xl mx-auto px-5 md:px-8">
+
+    <div class="text-center mb-16 reveal">
+      <p class="section-label mb-3">World-Class Educators</p>
+      <h2 id="coaches-heading" class="font-display font-800 text-4xl md:text-5xl text-violet-950 mb-4">Meet Our <span class="grad-text" style="background:linear-gradient(135deg,var(--violet),var(--coral));-webkit-background-clip:text;-webkit-text-fill-color:transparent">Coaches</span></h2>
+      <p class="text-slate-500 text-lg max-w-xl mx-auto">Industry veterans who've performed on global stages — and now dedicate their craft to nurturing the next generation.</p>
+    </div>
+
+    <div class="grid md:grid-cols-3 gap-6" role="list">
+
+      <article class="coach-card reveal" role="listitem" aria-labelledby="coach-1">
+        <img src="images/Ms. Aria Santos.jpg" alt="Portrait of Ms. Aria Santos" class="coach-image">
+        
+        <div class="p-6">
+          <div class="flex items-start justify-between mb-2">
+            <div>
+              <h3 id="coach-1" class="font-display font-700 text-lg text-violet-950">Ms. Aria Santos</h3>
+              <p class="text-sm font-semibold" style="color:var(--coral)">Lead Vocal Coach</p>
+            </div>
+            <span class="text-xs bg-purple-100 text-purple-700 font-medium px-2.5 py-1 rounded-full">Vocals</span>
+          </div>
+          <p class="text-slate-500 text-sm leading-relaxed">A Broadway veteran with 12 years on the West End, Aria has coached over 300 students to audition success. Her warm, disciplined approach transforms nervous singers into confident performers.</p>
+          <div class="flex gap-3 mt-4">
+            <div class="text-xs text-purple-400 bg-purple-50 px-3 py-1 rounded-full">Broadway</div>
+            <div class="text-xs text-purple-400 bg-purple-50 px-3 py-1 rounded-full">12 Years</div>
+          </div>
+        </div>
+      </article>
+
+      <article class="coach-card reveal" style="transition-delay:0.12s" role="listitem" aria-labelledby="coach-2">
+        <img src="images/Mr. Dante Cruz.jpg" alt="Portrait of Mr. Dante Cruz" class="coach-image">
+
+        <div class="p-6">
+          <div class="flex items-start justify-between mb-2">
+            <div>
+              <h3 id="coach-2" class="font-display font-700 text-lg text-violet-950">Mr. Dante Cruz</h3>
+              <p class="text-sm font-semibold" style="color:var(--coral)">Head Dance Coach</p>
+            </div>
+            <span class="text-xs bg-rose-100 text-rose-600 font-medium px-2.5 py-1 rounded-full">Dance</span>
+          </div>
+          <p class="text-slate-500 text-sm leading-relaxed">Trained at the Paris Opera Ballet school, Dante brings a rare blend of classical precision and hip-hop energy. He's choreographed for national TV shows and is passionate about building expressiveness in every student.</p>
+          <div class="flex gap-3 mt-4">
+            <div class="text-xs text-rose-400 bg-rose-50 px-3 py-1 rounded-full">Paris Opera</div>
+            <div class="text-xs text-rose-400 bg-rose-50 px-3 py-1 rounded-full">TV Choreographer</div>
+          </div>
+        </div>
+      </article>
+
+      <article class="coach-card reveal" style="transition-delay:0.24s" role="listitem" aria-labelledby="coach-3">
+        <img src="images/Dr. Maya Reyes.jpg" alt="Portrait of Dr. Maya Reyes" class="coach-image">
+
+        <div class="p-6">
+          <div class="flex items-start justify-between mb-2">
+            <div>
+              <h3 id="coach-3" class="font-display font-700 text-lg text-violet-950">Dr. Maya Reyes</h3>
+              <p class="text-sm font-semibold" style="color:var(--cyan);filter:brightness(0.8)">Master Piano Instructor</p>
+            </div>
+            <span class="text-xs bg-cyan-100 text-cyan-700 font-medium px-2.5 py-1 rounded-full">Piano</span>
+          </div>
+          <p class="text-slate-500 text-sm leading-relaxed">A Julliard-trained concert pianist with a PhD in Music Education, Dr. Reyes makes complex theory accessible and joyful. Her students have performed at Carnegie Hall and been accepted to the Royal College of Music.</p>
+          <div class="flex gap-3 mt-4">
+            <div class="text-xs text-cyan-600 bg-cyan-50 px-3 py-1 rounded-full">Julliard</div>
+            <div class="text-xs text-cyan-600 bg-cyan-50 px-3 py-1 rounded-full">Carnegie Hall</div>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<section id="schedule" class="py-28 bg-cream">
+  <div class="max-w-7xl mx-auto px-5 md:px-8">
+    <div class="text-center mb-16 reveal">
+      <p class="section-label mb-3">Timetable</p>
+      <h2 class="font-display font-800 text-4xl text-violet-950">Class <span class="grad-text">Schedule</span></h2>
+      <p class="text-slate-500 text-lg max-w-xl mx-auto mt-4">Find the perfect slot for your training sessions.</p>
+    </div>
+
+    <div class="overflow-x-auto rounded-3xl border border-purple-100 shadow-xl reveal">
+      <table class="w-full text-left bg-white min-w-[700px]">
+        <thead>
+          <tr class="bg-violet-900 text-white font-display uppercase tracking-widest text-xs">
+            <th class="p-6">Time Slot</th>
+            <th class="p-6">Mon / Wed</th>
+            <th class="p-6">Tue / Thu</th>
+            <th class="p-6">Saturday</th>
+          </tr>
+        </thead>
+        <tbody class="text-sm">
+          <tr class="border-b border-slate-50 hover:bg-purple-50 transition-colors">
+            <td class="p-6 font-bold text-violet-700">2:00PM - 3:30PM</td>
+            <td class="p-6">Beginner Ballet</td>
+            <td class="p-6">Junior Vocals</td>
+            <td class="p-6">Music Theory (All Levels)</td>
+          </tr>
+          <tr class="border-b border-slate-50 hover:bg-purple-50 transition-colors">
+            <td class="p-6 font-bold text-violet-700">4:00PM - 5:30PM</td>
+            <td class="p-6">Hip-Hop Foundations</td>
+            <td class="p-6">Classical Piano</td>
+            <td class="p-6">Recital Group Practice</td>
+          </tr>
+          <tr class="hover:bg-purple-50 transition-colors">
+            <td class="p-6 font-bold text-violet-700">6:00PM - 7:30PM</td>
+            <td class="p-6">Advanced Contemporary</td>
+            <td class="p-6">Jazz & Pop Piano</td>
+            <td class="p-6">Adult Performance Choir</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="py-28 bg-white" id="showcase" aria-labelledby="gallery-heading">
+  <div class="max-w-7xl mx-auto px-5 md:px-8">
+
+    <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-12 reveal">
+      <div>
+        <p class="section-label mb-3">Our Students in Action</p>
+        <h2 id="gallery-heading" class="font-display font-800 text-4xl md:text-5xl text-violet-950">Student <span class="grad-coral">Showcase</span></h2>
+      </div>
+    </div>
+
+    <div class="gallery-grid reveal" aria-label="Student performance gallery">
+      <div class="gallery-ph g1 h-[360px]" aria-label="Main showcase - student recital performance">
+        <img src="images/Recital Performance.jpg" alt="Student Recital Performance" class="gallery-img">
+        <p class="gallery-caption text-purple-300">Recital Performance · 2024</p>
+      </div>
+
+      <div class="gallery-ph g2" aria-label="Dance studio rehearsal">
+        <img src="images/Dance Studio Practice.jpg" alt="Dance Studio Practice" class="gallery-img">
+        <p class="gallery-caption text-white opacity-80">Dance Studio Practice</p>
+      </div>
+
+      <div class="gallery-ph g3 h-[360px]" aria-label="Piano lesson session">
+        <img src="images/Piano Masterclass.jpg" alt="Piano Masterclass" class="gallery-img">
+        <p class="gallery-caption text-cyan-300">Piano Masterclass</p>
+      </div>
+
+      <div class="gallery-ph g4" aria-label="Vocal recording session">
+        <img src="images/Vocal Recording Session.jpg" alt="Vocal Recording Session" class="gallery-img">
+        <p class="gallery-caption text-purple-300">Vocal Recording Session</p>
+      </div>
+
+      <div class="gallery-ph g5" aria-label="End-of-year showcase">
+        <img src="images/melody_motion_showcase.jpg" alt="Year-End Showcase" class="gallery-img">
+        <p class="gallery-caption text-white opacity-80">Year-End Showcase</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<section class="py-28" style="background:linear-gradient(135deg,#1a0533 0%,#2d0f5a 60%,#1a0f3a 100%)" aria-labelledby="why-heading">
+  <div class="max-w-7xl mx-auto px-5 md:px-8 grid md:grid-cols-2 gap-16 items-center">
+
+    <div class="reveal">
+      <p class="section-label mb-3" style="color:var(--cyan)">Why Choose Us</p>
+      <h2 id="why-heading" class="font-display font-800 text-4xl md:text-5xl text-white mb-4">Built for <span class="grad-coral">Every</span> Dreamer</h2>
+      <p class="text-purple-300 leading-relaxed mb-10 text-lg">We've designed every detail of the Melody &amp; Motion experience around one goal: helping your child thrive — artistically, emotionally, and socially.</p>
+
+      <div class="space-y-4">
+        <div class="why-item" role="listitem">
+          <div class="w-12 h-12 rounded-xl flex items-center justify-center flex-shrink-0" style="background:linear-gradient(135deg,var(--coral),#ff8c42)" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          </div>
+          <div>
+            <h3 class="font-semibold text-white mb-1">Small Class Sizes</h3>
+            <p class="text-purple-300 text-sm leading-relaxed">Maximum 8 students per class ensures every child receives individual attention and personalized feedback from our coaches.</p>
+          </div>
+        </div>
+
+        <div class="why-item" role="listitem">
+          <div class="w-12 h-12 rounded-xl flex items-center justify-center flex-shrink-0" style="background:linear-gradient(135deg,var(--violet),#7c3aed)" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><polygon points="12,2 15.09,8.26 22,9.27 17,14.14 18.18,21.02 12,17.77 5.82,21.02 7,14.14 2,9.27 8.91,8.26"/></svg>
+          </div>
+          <div>
+            <h3 class="font-semibold text-white mb-1">Performance Opportunities</h3>
+            <p class="text-purple-300 text-sm leading-relaxed">Bi-annual recitals, local competitions, and an annual Grand Showcase give every student the stage they deserve.</p>
+          </div>
+        </div>
+
+        <div class="why-item" role="listitem">
+          <div class="w-12 h-12 rounded-xl flex items-center justify-center flex-shrink-0" style="background:linear-gradient(135deg,var(--cyan),#0e9bbf)" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M3 9h18M9 21V9"/></svg>
+          </div>
+          <div>
+            <h3 class="font-semibold text-white mb-1">State-of-the-Art Studios</h3>
+            <p class="text-purple-300 text-sm leading-relaxed">Sprung dance floors, Yamaha grand pianos, professional recording booths, and air-conditioned comfort all year round.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="reveal" style="transition-delay:0.2s" aria-labelledby="testimonials-heading">
+      <p class="section-label mb-6" style="color:var(--coral)">What Families Say</p>
+      <h3 id="testimonials-heading" class="sr-only">Testimonials from our students and parents</h3>
+
+      <div class="relative" style="min-height:280px">
+        <div class="testimonial-slide bg-white rounded-3xl p-8 shadow-2xl" id="t0" role="article" aria-label="Testimonial 1 of 3">
+          <div class="flex gap-1 mb-5" aria-label="5 star rating" style="color:#f59e0b">★★★★★</div>
+          <blockquote class="text-slate-700 leading-relaxed text-base mb-6">
+            "My daughter used to be painfully shy. Six months with Aria in vocals, and she sang solo at the school concert. I cried the entire time. Melody &amp; Motion didn't just teach her to sing — it taught her to believe in herself."
+          </blockquote>
+          <footer class="flex items-center gap-3">
+            <div class="w-11 h-11 rounded-full flex items-center justify-center font-bold text-white text-sm flex-shrink-0" style="background:linear-gradient(135deg,var(--coral),#ff8c42)" aria-hidden="true">RC</div>
+            <div>
+              <p class="font-semibold text-sm text-slate-800">Rachel C.</p>
+              <p class="text-slate-400 text-xs">Parent · Vocal Program</p>
+            </div>
+          </footer>
+        </div>
+
+        <div class="testimonial-slide hidden-slide bg-white rounded-3xl p-8 shadow-2xl" id="t1" role="article" aria-label="Testimonial 2 of 3">
+          <div class="flex gap-1 mb-5" aria-label="5 star rating" style="color:#f59e0b">★★★★★</div>
+          <blockquote class="text-slate-700 leading-relaxed text-base mb-6">
+            "Coach Dante is incredible. My son has ADHD and every other class struggled to hold his focus. Here? He's the first one ready to go. The structure and music just works for him. His confidence is through the roof."
+          </blockquote>
+          <footer class="flex items-center gap-3">
+            <div class="w-11 h-11 rounded-full flex items-center justify-center font-bold text-white text-sm flex-shrink-0" style="background:linear-gradient(135deg,var(--violet),#7c3aed)" aria-hidden="true">MK</div>
+            <div>
+              <p class="font-semibold text-sm text-slate-800">Marco K.</p>
+              <p class="text-slate-400 text-xs">Parent · Dance Program</p>
+            </div>
+          </footer>
+        </div>
+
+        <div class="testimonial-slide hidden-slide bg-white rounded-3xl p-8 shadow-2xl" id="t2" role="article" aria-label="Testimonial 3 of 3">
+          <div class="flex gap-1 mb-5" aria-label="5 star rating" style="color:#f59e0b">★★★★★</div>
+          <blockquote class="text-slate-700 leading-relaxed text-base mb-6">
+            "I joined as an adult beginner, completely terrified. Dr. Reyes met me with zero judgment and extraordinary patience. A year later, I performed Chopin at the recital. A dream I'd carried since childhood — finally real."
+          </blockquote>
+          <footer class="flex items-center gap-3">
+            <div class="w-11 h-11 rounded-full flex items-center justify-center font-bold text-white text-sm flex-shrink-0" style="background:linear-gradient(135deg,var(--cyan),#0e9bbf)" aria-hidden="true">SL</div>
+            <div>
+              <p class="font-semibold text-sm text-slate-800">Sofia L.</p>
+              <p class="text-slate-400 text-xs">Adult Student · Piano Program</p>
+            </div>
+          </footer>
+        </div>
+      </div>
+
+      <div class="flex gap-2.5 mt-6" role="tablist" aria-label="Testimonial navigation">
+        <button onclick="goTo(0)" class="tDot w-3 h-3 rounded-full transition-all duration-300" style="background:var(--coral)" aria-label="Testimonial 1" aria-selected="true"></button>
+        <button onclick="goTo(1)" class="tDot w-3 h-3 rounded-full transition-all duration-300" style="background:rgba(255,255,255,0.3)" aria-label="Testimonial 2" aria-selected="false"></button>
+        <button onclick="goTo(2)" class="tDot w-3 h-3 rounded-full transition-all duration-300" style="background:rgba(255,255,255,0.3)" aria-label="Testimonial 3" aria-selected="false"></button>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+<footer id="contact" class="py-28" style="background:#1a0533" aria-labelledby="contact-heading">
+  <div class="max-w-7xl mx-auto px-5 md:px-8">
+
+    <div class="text-center mb-16 reveal">
+      <p class="section-label mb-3" style="color:var(--cyan)">Start Your Journey</p>
+      <h2 id="contact-heading" class="font-display font-800 text-4xl md:text-5xl text-white mb-4">
+        Ready to <span class="grad-coral">Take the Stage?</span>
+      </h2>
+      <p class="text-purple-300 text-lg max-w-xl mx-auto">Your first class is completely free. Fill in the form and one of our friendly team will be in touch within 24 hours.</p>
+    </div>
+
+    <div class="grid md:grid-cols-2 gap-12 items-start">
+
+      <div class="reveal">
+        <div class="bg-white rounded-3xl p-8 shadow-2xl" role="form" aria-label="Contact and enrollment form">
+          <h3 class="font-display font-700 text-2xl text-violet-950 mb-6">Book Your Free Trial</h3>
+          <div class="space-y-4">
+            <div>
+              <label for="fname" class="block text-sm font-medium text-slate-600 mb-1.5">Full Name <span class="text-rose-400" aria-hidden="true">*</span></label>
+              <input type="text" id="fname" name="name" class="form-field" placeholder="e.g. Maria Reyes" autocomplete="name" required aria-required="true"/>
+            </div>
+            <div>
+              <label for="femail" class="block text-sm font-medium text-slate-600 mb-1.5">Email Address <span class="text-rose-400" aria-hidden="true">*</span></label>
+              <input type="email" id="femail" name="email" class="form-field" placeholder="maria@example.com" autocomplete="email" required aria-required="true"/>
+            </div>
+            <div>
+              <label for="fphone" class="block text-sm font-medium text-slate-600 mb-1.5">Phone Number</label>
+              <input type="tel" id="fphone" name="phone" class="form-field" placeholder="+63 917 000 0000" autocomplete="tel"/>
+            </div>
+            <div>
+              <label for="fprogram" class="block text-sm font-medium text-slate-600 mb-1.5">Interested Program <span class="text-rose-400" aria-hidden="true">*</span></label>
+              <select id="fprogram" name="program" class="form-field" style="appearance:none;background-image:url('data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 20 20%22 fill=%22%235b21b6%22><path d=%22M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z%22/></svg>');background-repeat:no-repeat;background-position:right 1rem center;background-size:1.2em;padding-right:2.5rem" required aria-required="true">
+                <option value="">Select a program…</option>
+                <option>Dance — Hip-Hop &amp; Street</option>
+                <option>Dance — Classical Ballet</option>
+                <option>Dance — Contemporary</option>
+                <option>Piano — Classical</option>
+                <option>Piano — Pop &amp; Contemporary</option>
+                <option>Singing &amp; Vocals</option>
+                <option>Not sure yet — help me choose!</option>
+              </select>
+            </div>
+            <div>
+              <label for="fmsg" class="block text-sm font-medium text-slate-600 mb-1.5">Message (optional)</label>
+              <textarea id="fmsg" name="message" class="form-field" style="resize:vertical;min-height:88px" placeholder="Your child's age, experience level, or any questions…"></textarea>
+            </div>
+            <button type="button" onclick="submitForm()" class="btn-primary w-full justify-center py-3.5 text-base">
+              <svg viewBox="0 0 20 20" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="2" y1="10" x2="18" y2="10"/><polyline points="12,4 18,10 12,16"/></svg>
+              Send & Book Free Trial
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="space-y-6 reveal" style="transition-delay:0.15s">
+
+        <div class="bg-white bg-opacity-5 rounded-2xl p-6 border border-purple-800" style="border-color:rgba(167,139,250,0.2)">
+          <div class="grid sm:grid-cols-2 gap-6">
+            <div>
+              <div class="flex items-center gap-2 mb-3">
+                <svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="var(--coral)" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M10 17s-7-5.8-7-10a7 7 0 1 1 14 0c0 4.2-7 10-7 10z"/><circle cx="10" cy="7" r="2.5"/></svg>
+                <h4 class="font-semibold text-white text-sm">Our Studio</h4>
+              </div>
+              <address class="not-italic text-sm text-purple-300 leading-relaxed">
+                42 Harmony Lane, Unit 3<br/>
+                Makati City, Metro Manila<br/>
+                Philippines 1200
+              </address>
+              <a href="tel:+639171234567" class="flex items-center gap-2 mt-3 text-sm" style="color:var(--coral)" aria-label="Call +63 917 123 4567">
+                <svg viewBox="0 0 20 20" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 13.8v2.4a1.6 1.6 0 0 1-1.74 1.6 15.8 15.8 0 0 1-6.9-2.46A15.6 15.6 0 0 1 4.56 10a15.8 15.8 0 0 1-2.45-6.93A1.6 1.6 0 0 1 3.68 1.4H6.1c.8 0 1.5.58 1.62 1.37.1.77.29 1.52.56 2.25a1.6 1.6 0 0 1-.36 1.69L6.74 7.9A12.8 12.8 0 0 0 11.5 12.66l1.19-.73a1.6 1.6 0 0 1 1.69-.36c.73.27 1.48.46 2.25.56.8.12 1.37.83 1.37 1.63z"/></svg>
+                +63 917 123 4567
+              </a>
+            </div>
+            <div>
+              <div class="flex items-center gap-2 mb-3">
+                <svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="var(--cyan)" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="8"/><polyline points="10,5 10,10 13,12"/></svg>
+                <h4 class="font-semibold text-white text-sm">Hours</h4>
+              </div>
+              <dl class="space-y-1.5 text-sm text-purple-300">
+                <div class="flex justify-between gap-4"><dt>Mon – Fri</dt><dd class="text-white font-medium">2pm – 9pm</dd></div>
+                <div class="flex justify-between gap-4"><dt>Saturday</dt><dd class="text-white font-medium">9am – 6pm</dd></div>
+                <div class="flex justify-between gap-4"><dt>Sunday</dt><dd class="text-rose-400 font-medium">Closed</dd></div>
+              </dl>
+              <div class="mt-3 flex items-center gap-2">
+                <span class="w-2 h-2 rounded-full bg-emerald-400 flex-shrink-0" aria-hidden="true"></span>
+                <span class="text-xs text-emerald-400 font-medium">Open now</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <p class="text-purple-400 text-xs font-semibold uppercase tracking-widest mb-3">Follow Our Journey</p>
+          <div class="flex gap-3" role="list" aria-label="Social media links">
+            <a href="#" class="social-icon" aria-label="Follow on Instagram" role="listitem">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="5"/><circle cx="17.5" cy="6.5" r="1.5" fill="currentColor" stroke="none"/></svg>
+            </a>
+            <a href="#" class="social-icon" aria-label="Follow on Facebook" role="listitem">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+            </a>
+            <a href="#" class="social-icon" aria-label="Subscribe on YouTube" role="listitem">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.95-1.96C18.88 4 12 4 12 4s-6.88 0-8.59.46A2.78 2.78 0 0 0 1.46 6.42 29 29 0 0 0 1 12a29 29 0 0 0 .46 5.58 2.78 2.78 0 0 0 1.95 1.96C5.12 20 12 20 12 20s6.88 0 8.59-.46a2.78 2.78 0 0 0 1.96-1.96A29 29 0 0 0 23 12a29 29 0 0 0-.46-5.58z"/><polygon points="9.75,15.02 15.5,12 9.75,8.98" fill="currentColor" stroke="none"/></svg>
+            </a>
+            <a href="#" class="social-icon" aria-label="Follow on TikTok" role="listitem">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5"/></svg>
+            </a>
+          </div>
+        </div>
+
+<div class="map-container overflow-hidden rounded-2xl shadow-lg border border-purple-100" style="height: 400px; position: relative;">
+  <iframe 
+    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3861.6432652613143!2d121.0116666!3d14.5623333!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3397c909f185efaf%3A0x23e811f2d25e46a0!2sMaestro%20Studios!5e0!3m2!1sen!2sph!4v1710500000000!5m2!1sen!2sph" 
+    width="100%" 
+    height="100%" 
+    style="border:0; filter: grayscale(0.2) contrast(1.1) opacity(0.9);" 
+    allowfullscreen="" 
+    loading="lazy" 
+    referrerpolicy="no-referrer-when-downgrade">
+  </iframe>
+</div>
+
+      </div>
+    </div>
+
+    <div class="mt-20 pt-8 border-t flex flex-col sm:flex-row justify-between items-center gap-4 text-sm text-purple-500" style="border-color:rgba(167,139,250,0.15)">
+      <div class="flex items-center gap-2">
+        <div class="w-7 h-7 rounded-lg flex items-center justify-center" style="background:var(--coral)" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+        </div>
+        <span class="text-purple-400">© 2025 Melody &amp; Motion Academy. All rights reserved.</span>
+      </div>
+      <nav aria-label="Footer links">
+        <ul class="flex gap-5 list-none">
+          <li><a href="#" class="hover:text-white transition-colors">Privacy</a></li>
+          <li><a href="#" class="hover:text-white transition-colors">Terms</a></li>
+          <li><a href="#" class="hover:text-white transition-colors">Accessibility</a></li>
+        </ul>
+      </nav>
+    </div>
+
+  </div>
+</footer>
+
+<div id="toast" role="alert" aria-live="assertive">🎵 Thanks! We'll be in touch within 24 hours.</div>
+
+<script>
+// ── Custom cursor ──
+const cdot = document.getElementById('cdot');
+const cring = document.getElementById('cring');
+if(window.matchMedia('(pointer:fine)').matches){
+  document.addEventListener('mousemove',e=>{
+    cdot.style.left=e.clientX+'px'; cdot.style.top=e.clientY+'px';
+    cring.style.left=e.clientX+'px'; cring.style.top=e.clientY+'px';
+  });
+  document.querySelectorAll('a,button').forEach(el=>{
+    el.addEventListener('mouseenter',()=>{cring.style.width='52px';cring.style.height='52px';cring.style.borderColor='var(--coral)'});
+    el.addEventListener('mouseleave',()=>{cring.style.width='36px';cring.style.height='36px';cring.style.borderColor='var(--violet)'});
+  });
+} else {
+  cdot.style.display='none'; cring.style.display='none';
+}
+
+// ── Sticky nav ──
+const navbar = document.getElementById('navbar');
+window.addEventListener('scroll',()=>navbar.classList.toggle('scrolled',window.scrollY>30),{passive:true});
+
+// ── Hamburger ──
+const ham = document.getElementById('hamburger');
+const mob = document.getElementById('mob-menu');
+ham.addEventListener('click',()=>{
+  const open = mob.classList.toggle('open');
+  ham.setAttribute('aria-expanded',open);
+});
+mob.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{mob.classList.remove('open');ham.setAttribute('aria-expanded','false')}));
+
+// ── Scroll reveal ──
+const io = new IntersectionObserver(entries=>entries.forEach(e=>{
+  if(e.isIntersecting){e.target.classList.add('visible');io.unobserve(e.target)}
+}),{threshold:0.1});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+// ── Testimonial rotator ──
+let cur=0, slides=document.querySelectorAll('.testimonial-slide'), dots=document.querySelectorAll('.tDot'), timer;
+function goTo(n){
+  slides[cur].classList.add('hidden-slide');
+  dots[cur].style.background='rgba(255,255,255,0.3)';
+  dots[cur].setAttribute('aria-selected','false');
+  cur=n;
+  slides[cur].classList.remove('hidden-slide');
+  dots[cur].style.background='var(--coral)';
+  dots[cur].setAttribute('aria-selected','true');
+  clearInterval(timer); startRotator();
+}
+function startRotator(){timer=setInterval(()=>goTo((cur+1)%slides.length),5000)}
+startRotator();
+
+// ── Form submit ──
+function submitForm(){
+  const n=document.getElementById('fname').value.trim();
+  const e=document.getElementById('femail').value.trim();
+  const p=document.getElementById('fprogram').value;
+  if(!n||!e||!p){alert('Please fill in your name, email, and select a program.');return}
+  const t=document.getElementById('toast');
+  t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),4500);
+}
+
+// ── Interactive Program Toggle ──
+document.querySelectorAll('details').forEach((detail) => {
+  detail.addEventListener('toggle', () => {
+    if (detail.open) {
+      const parent = detail.closest('.prog-card');
+      parent.querySelectorAll('details').forEach((other) => {
+        if (other !== detail) other.removeAttribute('open');
+      });
+    }
+  });
+});
+
+// ── Contact Form Focus Effects ──
+const inputs = document.querySelectorAll('.form-field');
+inputs.forEach(input => {
+  input.addEventListener('focus', () => {
+    input.previousElementSibling.style.color = 'var(--coral)';
+    input.previousElementSibling.style.fontWeight = '700';
+  });
+  input.addEventListener('blur', () => {
+    input.previousElementSibling.style.color = '#475569';
+    input.previousElementSibling.style.fontWeight = '500';
+  });
+});
+</script>
+</body>
+</html>
